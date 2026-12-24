@@ -175,7 +175,7 @@ export async function restDeferredAppEntryActions(
                 RNUtils.endDatabaseActivity(activityToken);
             }
         });
-    });
+    }, 3000);
 }
 
 function sortTeamsByPreferences(teamData: MyTeamsRequest, preferences: PreferenceType[] | undefined, teamMap: Map<string, Team>): Team[] {
