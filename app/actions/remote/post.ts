@@ -515,9 +515,17 @@ export const fetchPostsForUnreadChannels = async (
             return acc;
         }, {} as Record<string, string[]>);
 
+    const MAX_UNREAD_PREFETCH_CHANNELS = 20;
+    let prefetched = 0;
     for (const channelIds of Object.values(sortedUnreadchannelIdsByTeam)) {
+        if (prefetched >= MAX_UNREAD_PREFETCH_CHANNELS) {
+            break;
+        }
+        const cappedChannelIds = channelIds.slice(0, MAX_UNREAD_PREFETCH_CHANNELS - prefetched);
+        prefetched += cappedChannelIds.length;
+
         /* eslint-disable-next-line no-await-in-loop */
-        await processChannelPostsByTeam(serverUrl, channelIds, false, groupLabel, isCRTEnabled);
+        await processChannelPostsByTeam(serverUrl, cappedChannelIds, false, groupLabel, isCRTEnabled);
     }
 };
 
