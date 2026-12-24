@@ -34,7 +34,7 @@ export async function processChannelPostsByTeam(
     const prepareModelsPromises: Array<Promise<{models: Model[]; revokedFiles: RevokedFile[]}>> = [];
     const allPosts: Post[] = [];
 
-    const chunks = chunk(channelIds, 10);
+    const chunks = chunk(channelIds, 3);
     for await (const channelIdsChunk of chunks) {
         const channelPromises = channelIdsChunk.map((channelId) =>
 
